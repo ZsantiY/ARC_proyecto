@@ -1,4 +1,4 @@
-CREATE DATABASE IF N0T EXISTS arc_db;
+CREATE DATABASE IF NOT EXISTS arc_db;
 use arc_db;
 
 CREATE TABLE direccion_general(
@@ -36,7 +36,7 @@ CREATE TABLE usuarios(
     email       varchar(255) not null,
     password    varchar(255) not null,
     fecha       date not null,
-    CONSTRAINT pk_usuarios PRIMARY KEY(id),
+    CONSTRAINT pk_usuarios PRIMARY KEY(id_usuario),
     CONSTRAINT uq_email UNIQUE(email)
 )EMGINE=InnoDb;
 
@@ -49,6 +49,12 @@ CREATE TABLE rol(
     CONSTRAINT fk_rol_centro FOREIGN KEY(id_centro) REFERENCES centro(id)
 )ENGINE=InnoDB
 
+INSERT INTO rol (nombre_rol) VALUES
+('Aseguramiento de calidad'),
+('Coordinador'),
+('Evaluador');
+
+
 CREATE TABLE cargo(
     id_cargo        int(25) auto_increment not null,
     id_usuario      int(25) not null,
@@ -56,6 +62,11 @@ CREATE TABLE cargo(
     CONSTRAINT pk_cargo PRIMARY KEY(id_cargo),
     CONSTRAINT fk_cargo_usuario FOREIGN KEY(id_usuario) REFERENCES usuarios(id)
 )ENGINE=InnoDB;
+
+INSERT INTO cargo (nombre_cargo) VALUES
+('Aprendiz'),
+('Instructor'),
+('Lider de programa');
 
 
 CREATE TABLE registros_calificados(
