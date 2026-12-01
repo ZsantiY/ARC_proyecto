@@ -8,7 +8,9 @@ En esta etapa se realizó una renovación y mejora de la base de datos existente
 
 Es importante aclarar que el desarrollo aún se encuentra en proceso y que quedan mejoras y ajustes pendientes. Se tiene previsto realizar la entrega el día **7 de diciembre de 2026**, cumpliendo con los requerimientos y especificaciones solicitados del Instructor.
 
-### INFORMACION PENDIENTE SOBRE EL CICLO DEL PROGRAMA POR MEJORAR
+Author: LSRY37197129@soy.sena.edu.co 
+
+## INFORMACION PENDIENTE SOBRE EL CICLO DEL PROGRAMA POR MEJORAR
 
 Informacion del ciclo correspondiente
 direccion_general contiene regionales

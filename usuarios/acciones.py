@@ -95,7 +95,7 @@ class Acciones:
             print("""
             Acciones de Aseguramiento:
             - Agregar un registro calificado (agregar)
-            - Mostrar evaluaciones (mostrar)
+            - Consultar un registro calificado (mostrar)
             - Eliminar programa (eliminar)
             - Salir (salir)
             """)
