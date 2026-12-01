@@ -1,18 +1,21 @@
 
 import usuarios.usuario as modelo
 
+
 class Acciones:
 
     def registro(self):
         print("\nOk!! Vamos a registrarte en el sistema...")
+
         nombre = input("¿Cual es tu nombre?: ")
+        apellido = input("¿Cual es tu apellido?: ")
         email = input("Digita tu email: ")
         password = input("Digita tu contraseña: ")
         numero_identificacion = input("Digita tu numero de identificacion: ")
 
-        usuario = modelo.Usuario(nombre, email, password, None, None, numero_identificacion, None)
+        usuario = modelo.Usuario(nombre, apellido, email, password, None, None, numero_identificacion, None)
 
-        #Consultar centros existentes
+        # Consultar centros existentes
         centros = usuario.consultar_centros()
 
         if centros:
@@ -23,12 +26,10 @@ class Acciones:
 
             id_centro = input("\nSelecciona el ID del centro: ")
 
-            #Verificar que el centro exista
             if any(str(c[0]) == id_centro for c in centros):
-
                 usuario.id_centro = int(id_centro)
 
-                #Consultar roles existentes
+                # Consultar roles existentes
                 roles = usuario.consultar_roles()
 
                 if roles:
@@ -37,14 +38,12 @@ class Acciones:
                     for rol in roles:
                         print(f"{rol[0]}. {rol[1]}")
 
-                    rol = input("\nSelecciona el ID del rol: ")
+                    id_rol = input("\nSelecciona el ID del rol: ")
 
-                    #Verificar que el rol exista
-                    if any(str(r[0]) == rol for r in roles):
+                    if any(str(r[0]) == id_rol for r in roles):
+                        usuario.rol = int(id_rol)
 
-                        usuario.rol = int(rol)
-
-                        #Consultar cargos relacionados con el rol
+                        # Consultar cargos relacionados con el rol
                         cargos = usuario.consultar_cargos()
 
                         if cargos:
@@ -53,17 +52,16 @@ class Acciones:
                             for cargo in cargos:
                                 print(f"{cargo[0]}. {cargo[1]}")
 
-                            cargo = input("\nSelecciona el ID del cargo: ")
+                            id_cargo = input("\nSelecciona el ID del cargo: ")
 
-                            #Verificar que el cargo pertenezca al rol
-                            if any(str(c[0]) == cargo for c in cargos):
+                            if any(str(c[0]) == id_cargo for c in cargos):
+                                usuario.cargo = int(id_cargo)
 
-                                usuario.cargo = int(cargo)
-
+                                # Registrar usuario
                                 registro = usuario.registrar()
 
                                 if registro[0] >= 1:
-                                    print(f"\nPerfecto {registro[1].nombre} te has registrado con el email {registro[1].email}")
+                                    print(f"\nPerfecto {registro[1].nombre}, te has registrado con el email {registro[1].email}")
                                 else:
                                     print("\nNo te has registrado correctamente")
 
@@ -88,6 +86,7 @@ class Acciones:
 
     def login(self):
         print("\nVale!! Identificate en el sistema")
+
         try:
             email = input("Digita tu email: ")
             password = input("Digita tu contraseña: ")
@@ -96,9 +95,9 @@ class Acciones:
             login = usuario.identificar()
 
             if login:
-                if email == login[5]:
-                    print(f"Bienvenid@ {login[1]}, ha ingresado correctamente en el sistema el {login[7]}")
-                    self.proximasAcciones(login)
+                print(f"Bienvenid@ {login[1]}, ha ingresado correctamente en el sistema el {login[7]}")
+                self.proximasAcciones(login)
+
             else:
                 print("\nLogin incorrecto! Intentalo mas tarde :)")
 
