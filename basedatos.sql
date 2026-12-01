@@ -15,7 +15,7 @@ CREATE TABLE regionales(
     nombre      varchar(100) not null,
     codigo   varchar(255) not null,
     telefono    varchar(255) not null,
-    CONSTRAINT pk_regionales PRIMARY KEY(id_regional)
+    CONSTRAINT pk_regionales PRIMARY KEY(id_regional),
     CONSTRAINT fk_regionales_direccion_general FOREIGN KEY(id_direccion_general) REFERENCES direccion_general(id_direccion_general) 
 )ENGINE=InnoDb;
 
@@ -32,10 +32,14 @@ CREATE TABLE centro(
 CREATE TABLE usuarios(
     id_usuario          int(25) auto_increment not null,
     nombre      varchar(100),
-    apellido    varchar(255),
+    telefono    varchar(50) not null,
+    numero_identificacion    varchar(500) not null,
     email       varchar(255) not null,
     password    varchar(255) not null,
     fecha       date not null,
+    id_cargo    int(25) not null,
+    activo     boolean not null,
+    id_centro   int(25) not null,
     CONSTRAINT pk_usuarios PRIMARY KEY(id_usuario),
     CONSTRAINT uq_email UNIQUE(email)
 )EMGINE=InnoDb;
@@ -45,8 +49,7 @@ CREATE TABLE rol(
     id_usuario  int(25) not null,
     nombre_rol   varchar(255) not null,
     CONSTRAINT pk_rol PRIMARY KEY(id_rol),
-    CONSTRAINT fk_rol_usuario FOREIGN KEY(id_usuario) REFERENCES usuarios(id),
-    CONSTRAINT fk_rol_centro FOREIGN KEY(id_centro) REFERENCES centro(id)
+    CONSTRAINT fk_rol_usuario FOREIGN KEY(id_usuario) REFERENCES usuarios(id_usuario)
 )ENGINE=InnoDB
 
 INSERT INTO rol (nombre_rol) VALUES
@@ -60,7 +63,7 @@ CREATE TABLE cargo(
     id_usuario      int(25) not null,
     nombre_cargo    varchar(255) not null,
     CONSTRAINT pk_cargo PRIMARY KEY(id_cargo),
-    CONSTRAINT fk_cargo_usuario FOREIGN KEY(id_usuario) REFERENCES usuarios(id)
+    CONSTRAINT fk_cargo_usuario FOREIGN KEY(id_usuario) REFERENCES usuarios(id_usuario)
 )ENGINE=InnoDB;
 
 INSERT INTO cargo (nombre_cargo) VALUES
