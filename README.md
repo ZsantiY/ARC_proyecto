@@ -1,8 +1,12 @@
 ## PROYECTO ARC (AUTOEVALUCIÓN DE REGISTRO CALIFICADO)
-Este proyecto va acuerdo a autoevaluaciones de registros caliicados
-para programas de nivel tecnologo
+Este proyecto va acuerdo a las autoevaluaciones de registros caliicados
+de programas de nivel tecnologo
 
 Se comienza a trabajar con python en consola desde 30/11/2026 4:40 PM JORNADA TARDE
+
+En esta etapa se realizó una renovación y mejora de la base de datos existente, tomando como punto de partida algunas de las tablas de la versión anterior arc_db_v6. Estas fueron reutilizadas y adaptadas de acuerdo con los nuevos requerimientos del proyecto, estableciendo una estructura inicial que posteriormente continuará siendo optimizada y complementada.
+
+Es importante aclarar que el desarrollo aún se encuentra en proceso y que quedan mejoras y ajustes pendientes. Se tiene previsto realizar la entrega el día **7 de diciembre de 2026**, cumpliendo con los requerimientos y especificaciones solicitados del Instructor.
 
 ### INFORMACION PENDIENTE SOBRE EL CICLO DEL PROGRAMA POR MEJORAR
 
