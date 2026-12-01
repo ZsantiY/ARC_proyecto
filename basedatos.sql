@@ -49,6 +49,15 @@ CREATE TABLE rol(
     CONSTRAINT fk_rol_centro FOREIGN KEY(id_centro) REFERENCES centro(id)
 )ENGINE=InnoDB
 
+CREATE TABLE cargo(
+    id_cargo        int(25) auto_increment not null,
+    id_usuario      int(25) not null,
+    nombre_cargo    varchar(255) not null,
+    CONSTRAINT pk_cargo PRIMARY KEY(id_cargo),
+    CONSTRAINT fk_cargo_usuario FOREIGN KEY(id_usuario) REFERENCES usuarios(id)
+)ENGINE=InnoDB;
+
+
 CREATE TABLE registros_calificados(
     id_registro_calificado        int(25) auto_increment not null,
     id_usuario                    int(25) not null,
