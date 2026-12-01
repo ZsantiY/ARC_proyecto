@@ -2,7 +2,7 @@ import usuarios.usuario as modelo
 
 class Acciones:
     def registro(self):
-        print("\nOk!! Vamos a registrarte en el sistema ARC 🛍️...")
+        print("\nBIEVENIDO!! Vamos a registrarte en el sistema ARC 🛍️...")
 
         nombre = input("¿Cual es tu nombre?: ")
         apellido = input("¿Cual es tu apellido?: ")
@@ -18,7 +18,6 @@ class Acciones:
             print("\nEstos son los centros disponibles:")
             for centro in centros:
                 print(f"{centro[0]}. {centro[1]}")
-
             id_centro = input("\nSelecciona el ID del centro: ")
 
             if any(str(c[0]) == id_centro for c in centros):
@@ -95,14 +94,14 @@ class Acciones:
         if usuario[8] == 1:
             print("""
             Acciones de Aseguramiento:
-            - Crear programa
-            - Mostrar evaluaciones
-            - Eliminar programa
-            - Salir
+            - Agregar un registro calificado (agregar)
+            - Mostrar evaluaciones (mostrar)
+            - Eliminar programa (eliminar)
+            - Salir (salir)
             """)
 
             accion = input("Que deseas realizar: ")
-            if accion == "crear":
+            if accion == "agregar":
                 print("Creando programa...")
                 self.proximasAcciones(usuario)
             elif accion == "mostrar":
