@@ -29,7 +29,7 @@ class Usuario:
         sql = "INSERT INTO usuarios VALUES(null, %s, %s, null, %s, %s, %s, %s, %s, %s, 1, %s)"
 
         usuario = (
-            self.nombre, self.apellido, self.numero_identificacion,self.email, cifrado, fecha, self.rol, self.cargo, self.id_centro)
+            self.nombre, self.apellido, self.numero_identificacion,self.email, cifrado, fecha, self.rol, self.id_regional, self.id_centro)
 
         try:
             cursor.execute(sql, usuario)
@@ -52,20 +52,20 @@ class Usuario:
 
         return result
 
-    def consultar_cargos(self):
-        # Consultar cargos relacionados con el rol
-        sql = "SELECT id_cargo, nombre_cargo FROM cargo WHERE id_rol = %s"
+    def consultar_regionales(self):
+        # Consultar regionales existentes
+        sql = "SELECT id_regional, nombre FROM regionales"
 
-        cursor.execute(sql, (self.rol,))
+        cursor.execute(sql)
         result = cursor.fetchall()
 
         return result
 
     def consultar_centros(self):
         # Consultar centros existentes
-        sql = "SELECT id_centro, nombre FROM centro"
+        sql = "SELECT id_centro, nombre FROM centro WHERE id_regional = %s"
 
-        cursor.execute(sql)
+        cursor.execute(sql, (self.id_regional,))
         result = cursor.fetchall()
 
         return result
