@@ -1,4 +1,5 @@
 import usuarios.usuario as modelo
+import programas.acciones
 
 class Acciones:
 
@@ -35,7 +36,7 @@ class Acciones:
                         print(f"{centro[0]}. {centro[1]}")
 
                     id_centro = input("\nSelecciona el centro: ")
-                    
+
                     if any(str(c[0]) == id_centro for c in centros):
                         usuario.id_centro = int(id_centro)
 
@@ -84,34 +85,47 @@ class Acciones:
             else:
                 print("\nLogin incorrecto! Intentalo mas tarde :)")
         except Exception as e:
-            print(f"Login incorrecto! Intentalo mas tarde :)")
+            print("\nError al iniciar sesión: ", str(e))
 
     def proximasAcciones(self, usuario):
-        if usuario[8] == 1:
+        if usuario[8] == 7:
             print("""
-            Acciones de Aseguramiento:
-            - Agregar un registro calificado (agregar)
-            - Consultar un registro calificado (mostrar)
-            - Eliminar programa (eliminar)
-            - Salir (salir)
+            Acciones de Aseguramiento:, elige una opcion
+            1 - Agregar un registro calificado 
+            2 - Ver programas de formacion
+            3 - Crear autoevaluacion 
+            4 - Subir evidencias
+            4 - Consultar un registro calificado
+            5 - Eliminar programa
+            6 - Salir
             """)
+            
+            hazEl = programas.acciones.Acciones()
 
             accion = input("Que deseas realizar: ")
-            if accion == "agregar":
+            if accion == "1":
                 print("Creando programa...")
+                hazEl.agregar(usuario)
                 self.proximasAcciones(usuario)
-            elif accion == "mostrar":
+            elif accion == "2":
                 print("Mostrando evaluaciones...")
                 self.proximasAcciones(usuario)
-            elif accion == "eliminar":
+            elif accion == "3":
+                print("Creando autoevaluacion...")
+                self.proximasAcciones(usuario)
+            elif accion == "4":
+                print("Subiendo evidencias...")
+                self.proximasAcciones(usuario)
+            elif accion == "5":
                 print("Eliminando programa...")
                 self.proximasAcciones(usuario)
-            elif accion == "salir":
+            elif accion == "6":
                 print(f"Ok {usuario[1]}, hasta pronto...")
                 exit()
             else:
                 print("Opción no válida")
                 self.proximasAcciones(usuario)
+
         elif usuario[8] == 3:
             print("""
             Acciones de Evaluador:

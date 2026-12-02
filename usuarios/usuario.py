@@ -75,9 +75,9 @@ class Usuario:
         sql = "SELECT * FROM usuarios WHERE email = %s AND password = %s"
 
         # Cifrar contraseña
-        cifrado = hashlib.sha256(self.password.encode('utf8')).hexdigest()
+        password = hashlib.sha256(self.password.encode('utf8')).hexdigest()
 
-        usuario = (self.email, cifrado)
+        usuario = (self.email, password)
 
         cursor.execute(sql, usuario)
         result = cursor.fetchone()
