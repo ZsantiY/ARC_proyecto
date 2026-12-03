@@ -1,7 +1,7 @@
 import usuarios.usuario as modelo
 import programas.acciones
 import programas.programas
-import evidencias.evidencias
+import evidencias.acciones
 
 
 class Acciones:
@@ -106,11 +106,11 @@ class Acciones:
             
             hazEl = programas.acciones.Acciones()
             hasel = programas.programas.Programas()
-            evidencia_acciones = evidencias.acciones.Acciones()
+            haEl = evidencias.acciones.Acciones()
 
             accion = input("Que deseas realizar: ")
             if accion == "1":
-                print("Creando programa...")
+                print("Creando registro...")
                 hazEl.agregar(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "2":
@@ -124,11 +124,16 @@ class Acciones:
                 print("Ver programas...")
                 hasel.ver_programas(usuario)
                 self.proximasAcciones(usuario)
+            elif accion == "5":
+                print("Proceso de creacion autoevaluacon en proceso...")
+                hasel.ver_programas(usuario)
+                self.proximasAcciones(usuario)
             elif accion == "6":
                 print("Subiendo evidencias...")
-                evidencia_acciones.subir(usuario)
+                haEl.subir(usuario)
             elif accion == "7":
                 print("Eliminando programa...")
+                hasel.borrar()
                 self.proximasAcciones(usuario)
             elif accion == "8":
                 print(f"Ok {usuario[1]}, hasta pronto...")
