@@ -1,7 +1,6 @@
 import usuarios.usuario as modelo
 import programas.acciones
 import programas.programas
-import evidencias.acciones
 import autoevaluacion.acciones
 class Acciones:
 
@@ -101,7 +100,6 @@ class Acciones:
             
             hazEl = programas.acciones.Acciones()
             hasel = programas.programas.Programas()
-            haEl = evidencias.acciones.Acciones()
 
             accion = input("Que deseas realizar: ")
             if accion == "1":
