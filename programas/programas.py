@@ -24,7 +24,7 @@ class Programas:
             detalles = self.ver_detalles(id_programa)
 
             if detalles:
-                print("\n--- INFORMACION DETALLADA DEL SISTEMA ---")
+                print("\n--- INFORMACION DETALLADA DEL PROGRAMA DE FORMACIÓN ---")
                 print(f"\nID: {detalles[0]}")
                 print(f"Código: {detalles[1]}")
                 print(f"Nombre del programa: {detalles[2]}")

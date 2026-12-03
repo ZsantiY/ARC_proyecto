@@ -29,6 +29,9 @@ class Acciones:
                 try:
                     fecha_inicio = datetime.datetime.strptime(fecha_inicio, "%d/%m/%Y").date()
                     fecha_fin = fecha_inicio.replace(year=fecha_inicio.year + 7)
+                    fecha_renovacion = fecha_inicio.replace(year=fecha_inicio.year - 1)
+                    fecha_1erAutoEva = fecha_inicio.replace(year=fecha_inicio.year + 2)
+                    fecha_2doAutoEva = fecha_inicio.replace(year=fecha_inicio.year + 5)
 
                     registro = modelo.RegistroCalificado(
                         usuario[0], int(id_programa), codigo_registro,

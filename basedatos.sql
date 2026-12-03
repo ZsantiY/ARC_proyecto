@@ -94,6 +94,9 @@ CREATE TABLE registros_calificados (
     codigo_registro VARCHAR(200) UNIQUE,
     fecha_inicio DATE NOT NULL,
     fecha_fin DATE NOT NULL,
+    fecha_renovacion = DATE NOT NULL,
+    fecha_1erAutoEva = DATE NOT NULL,
+     fecha_2doAutoEva = DATE NOT NULL
 
     CONSTRAINT pk_registros_calificados PRIMARY KEY (id_registro_calificado),
     CONSTRAINT fk_registros_calificados_usuario FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
