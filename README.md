@@ -26,8 +26,9 @@ Terminacion de ajustes el dia 03/12/2026 10 PM JORNADA NOCTURA
 
 Sigue pendiente la entrega el 7 de diciembre con todos los requerimientos
 
-Se espera que el dia viernes 4/12/2026 se indique bien para continuar con las mejoras esperadas por el instructor a cargo
+Se espera que el dia viernes 4/12/2026 se indique bien el programa, para continuar con las mejoras esperadas por el instructor a cargo
 
+*Ajustes de la funcion para el archivo toma toda la ruta pero solo hace la copia del archivo y se toma el nombre y se agrega a la base de datos*
 
 ## INFORMACION PENDIENTE SOBRE EL CICLO DEL PROGRAMA POR MEJORAR
 
