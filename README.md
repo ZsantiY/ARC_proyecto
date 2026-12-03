@@ -16,15 +16,18 @@ Modificaciones finalizadas el dia 03/12/2026 12:17 AM JORNADA NOCTURNA
 
 Las mejoras fueron realizadas tanto en funciones, como en la base de datos para que quedara al tanto de los requerimientos
 
-*Modificaciones pendientes en el menu del rol Aseguramiento de calidad*: 
-
-3 - Asignar evaluador a RC
-
-5 - Crear autoevaluacion
-
-Tambien crear el menu para los roles evaluadores
+PENDIENTTE EN crear el menu para el roles evaluador
 
 *MENU PENDIENTE*
+
+Se hicieron ajustes el dia 03/12/2026 1 PM JORNADA TARDE 
+
+Terminacion de ajustes el dia 03/12/2026 10 PM JORNADA NOCTURA
+
+Sigue pendiente la entrega el 7 de diciembre con todos los requerimientos
+
+Se espera que el dia viernes 4/12/2026 se indique bien para continuar con las mejoras esperadas por el instructor a cargo
+
 
 ## INFORMACION PENDIENTE SOBRE EL CICLO DEL PROGRAMA POR MEJORAR
 
