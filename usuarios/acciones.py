@@ -91,7 +91,37 @@ class Acciones:
             print("\nError al iniciar sesión: ", str(e))
 
     def proximasAcciones(self, usuario):
-        if usuario[8] == 7:
+        
+        if usuario[8] == 20:
+            print("""
+            Acciones de Administrador:, elige una opcion
+            1 - Anadir programa de formacion
+            2 - Ver programas de formacion 
+            3 - Salir
+            """)
+            
+            hazEl = programas.acciones.Acciones()
+            hasel = programas.programas.Programas()
+            haEl = evidencias.acciones.Acciones()
+
+            accion = input("Que deseas realizar: ")
+            if accion == "1":
+                print("---------Anadiendo programa---------")
+                hazEl.agregar(usuario)
+                self.proximasAcciones(usuario)
+            elif accion == "2":
+                print("---------Visualizando programas de formacion---------")
+                hazEl.consultar(usuario)
+                self.proximasAcciones(usuario)
+            elif accion == "3":
+                print("---------Saliendo---------")
+                exit()
+            else:
+                print("Opción no válida")
+                self.proximasAcciones(usuario)
+
+
+        elif usuario[8] == 7:
             print("""
             Acciones de Aseguramiento:, elige una opcion
             1 - Agregar un registro calificado 

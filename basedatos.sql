@@ -224,7 +224,8 @@ INSERT INTO rol (nombre_rol) VALUES
 ('Etapa Productiva'),
 ('Líder Contrato de Aprendizaje'),
 ('Profesional Bienestar al Aprendiz'),
-('Líder Emprendimiento');
+('Líder Emprendimiento')
+('Aseguramiento de Calidad Direccion General'),;
 
 
 -- --------------------------------------------------------
