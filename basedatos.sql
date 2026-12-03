@@ -1,7 +1,12 @@
+
 SET NAMES utf8mb4;
-CREATE DATABASE IF NOT EXISTS arc_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE DATABASE IF NOT EXISTS arc_db
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
 
 USE arc_db;
+
 
 -- 1. DIRECCION GENERAL
 CREATE TABLE direccion_general (
@@ -9,7 +14,8 @@ CREATE TABLE direccion_general (
     nombre VARCHAR(150) NOT NULL,
     direccion VARCHAR(255) NOT NULL,
     nombreMunicipio VARCHAR(100) NOT NULL,
-    telefono VARCHAR(20), 
+    telefono VARCHAR(20),
+
     CONSTRAINT pk_direccion_general PRIMARY KEY (id_direccion_general)
 ) ENGINE=InnoDB;
 
@@ -52,7 +58,6 @@ CREATE TABLE rol (
 ) ENGINE=InnoDB;
 
 
-
 -- 5. USUARIOS
 CREATE TABLE usuarios (
     id_usuario INT(11) AUTO_INCREMENT NOT NULL,
@@ -75,7 +80,7 @@ CREATE TABLE usuarios (
     ON UPDATE CASCADE,
     CONSTRAINT fk_usuarios_regional FOREIGN KEY (id_regional) REFERENCES regionales(id_regional)
     ON UPDATE CASCADE,
-    CONSTRAINT fk_usuarios_centro FOREIGN KEY (id_centro)REFERENCES centro(id_centro)
+    CONSTRAINT fk_usuarios_centro FOREIGN KEY (id_centro) REFERENCES centro(id_centro) 
     ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
@@ -86,6 +91,7 @@ CREATE TABLE registros_calificados (
     id_programa INT(11) NOT NULL,
     id_centro INT(11) NOT NULL,
     id_usuario INT(11) NOT NULL,
+    codigo_registro VARCHAR(200) UNIQUE,
     fecha_inicio DATE NOT NULL,
     fecha_fin DATE NOT NULL,
 
@@ -94,8 +100,6 @@ CREATE TABLE registros_calificados (
     ON UPDATE CASCADE,
     CONSTRAINT fk_registros_calificados_centro FOREIGN KEY (id_centro) REFERENCES centro(id_centro)
     ON UPDATE CASCADE
-    CONSTRAINT fk_registro_usuario FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
-    ON UPDATE CASCADE,
 ) ENGINE=InnoDB;
 
 
@@ -116,18 +120,16 @@ CREATE TABLE condiciones (
     id_condicion INT(11) AUTO_INCREMENT NOT NULL,
     nombre_condicion VARCHAR(255) NOT NULL,
 
-    CONSTRAINT pk_condiciones PRIMARY KEY (id_condicion),
+    CONSTRAINT pk_condiciones PRIMARY KEY (id_condicion)
 ) ENGINE=InnoDB;
 
 
--- 9. EVIDENCIAS (items)
+-- 9. EVIDENCIAS (ITEMS)
 CREATE TABLE evidencias (
     id_evidencia INT(11) AUTO_INCREMENT NOT NULL,
     nombre_evidencia VARCHAR(255) NOT NULL,
 
-    CONSTRAINT pk_evidenciasPRIMARY KEY (id_evidencia),
-    CONSTRAINT fk_evidencias_usuario FOREIGN KEY (id_usuario)REFERENCES usuarios(id_usuario)
-    ON UPDATE CASCADE
+    CONSTRAINT pk_evidencias PRIMARY KEY (id_evidencia)
 ) ENGINE=InnoDB;
 
 
@@ -140,7 +142,8 @@ CREATE TABLE evidencias_documentales (
     nombre_evidencia_documental VARCHAR(255) NOT NULL,
 
     CONSTRAINT pk_evidencias_documentales PRIMARY KEY (id_evidencia_documental),
-    CONSTRAINT fk_evidencias_documentales_autoevaluacion FOREIGN KEY (id_autoevaluacion) REFERENCES autoevaluaciones(id_autoevaluacion)
+    CONSTRAINT fk_evidencias_documentales_autoevaluacion FOREIGN KEY (id_autoevaluacion)
+    REFERENCES autoevaluaciones(id_autoevaluacion)
     ON UPDATE CASCADE,
     CONSTRAINT fk_evidencias_documentales_condicion FOREIGN KEY (id_condicion) REFERENCES condiciones(id_condicion)
     ON UPDATE CASCADE,
@@ -156,18 +159,52 @@ CREATE TABLE programas (
     nombre_programa VARCHAR(255) NOT NULL,
 
     CONSTRAINT pk_programas PRIMARY KEY (id_programa),
-    CONSTRAINT uq_programa_codigo UNIQUE(codigo)
+    CONSTRAINT uq_programa_codigo UNIQUE (codigo)
 ) ENGINE=InnoDB;
 
 
+-- RELACIONAR REGISTROS CALIFICADOS CON PROGRAMAS
+ALTER TABLE registros_calificados
+ADD CONSTRAINT fk_registros_calificados_programa
+FOREIGN KEY (id_programa)
+REFERENCES programas(id_programa)
+ON UPDATE CASCADE;
+
+
+-- --------------------------------------------------------
+-- INSERTAR DIRECCION GENERAL
+-- --------------------------------------------------------
+INSERT INTO direccion_general
+(nombre, direccion, nombreMunicipio, telefono)
+VALUES
+('Dirección General SENA', 'Calle 57 No. 8-69', 'Bogotá D.C.', '6015461500');
+
+
+-- --------------------------------------------------------
 -- INSERTAR REGIONALES
-INSERT INTO regionales (nombre) VALUES
-('Regional Cauca'),
-('Regional Valle'),
-('Regional Antioquia');
+-- --------------------------------------------------------
+INSERT INTO regionales
+(id_direccion_general, nombre, codigo, telefono)
+VALUES
+(1, 'Regional Cauca', 'REG-CAU', NULL),
+(1, 'Regional Valle', 'REG-VAL', NULL),
+(1, 'Regional Antioquia', 'REG-ANT', NULL);
 
 
+-- --------------------------------------------------------
+-- INSERTAR CENTROS
+-- --------------------------------------------------------
+INSERT INTO centro
+(id_regional, nombre, direccion, telefono)
+VALUES
+(1, 'Centro Agropecuario', 'SENA NORTE', NULL),
+(1, 'Centro de Teleinformática y Producción Industrial', 'SENA NORTE', NULL),
+(1, 'Centro de Comercio y Servicios', 'SENA NORTE', NULL);
+
+
+-- --------------------------------------------------------
 -- INSERTAR ROLES
+-- --------------------------------------------------------
 INSERT INTO rol (nombre_rol) VALUES
 ('Instructor'),
 ('Instructor SENNOVA'),
@@ -190,8 +227,10 @@ INSERT INTO rol (nombre_rol) VALUES
 ('Líder Emprendimiento');
 
 
--- INSERTAR progranas
-INSERT  INTO programas (codigo, nombre) VALUES
+-- --------------------------------------------------------
+-- INSERTAR PROGRAMAS
+-- --------------------------------------------------------
+INSERT INTO programas (codigo, nombre_programa) VALUES
 ('228118', 'Análisis y Desarrollo de Software'),
 ('228142', 'Implementación y Mantenimiento de Sistemas Informáticos'),
 ('228185', 'Gestión de Redes de Datos'),
@@ -209,8 +248,10 @@ INSERT  INTO programas (codigo, nombre) VALUES
 ('821227', 'Procesamiento de Alimentos');
 
 
--- INSERTAR condiciones
-INSERT INTO condiciones (id_condicion, nombre_condicion) VALUES
+-- --------------------------------------------------------
+-- INSERTAR CONDICIONES
+-- --------------------------------------------------------
+INSERT INTO condiciones (nombre_condicion) VALUES
 ('Denominación del programa'),
 ('Justificación'),
 ('Aspectos curriculares'),
