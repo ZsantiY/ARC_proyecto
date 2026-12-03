@@ -6,7 +6,6 @@ class Acciones:
         id_programa = input("Ingrese el ID del programa: ")
         id_centro = input("Ingrese el ID del centro: ")
         nombre_evidencia = input("Ingrese el nombre de la evidencia: ")
-        fecha_subida = input("Ingrese la fecha de subida (YYYY-MM-DD): ")
 
         if nombre_evidencia == "":
             print("El nombre de la evidencia no puede estar vacío")
