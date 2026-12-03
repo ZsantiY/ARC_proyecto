@@ -35,7 +35,7 @@ class Acciones:
 
                     registro = modelo.RegistroCalificado(
                         usuario[0], int(id_programa), codigo_registro,
-                        usuario[11], fecha_inicio, fecha_fin
+                        usuario[11], fecha_inicio, fecha_fin, fecha_renovacion, fecha_1erAutoEva, fecha_2doAutoEva
                     )
 
                     resultado = registro.guardar()
@@ -55,7 +55,7 @@ class Acciones:
     def consultar(self, usuario):
         print("\n--- CONSULTAR UN REGISTRO CALIFICADO ---")
 
-        registro = modelo.RegistroCalificado(usuario[0], None, None, usuario[11], None, None)
+        registro = modelo.RegistroCalificado(usuario[0], None, None, usuario[11], None, None, None, None, None)
         registros = registro.consultar()
 
         if registros:
@@ -64,6 +64,9 @@ class Acciones:
                 print(f"Número de registro: {r[2]}")
                 print(f"Fecha de inicio: {r[3]}")
                 print(f"Fecha de finalización: {r[4]}")
+                print(f"Fecha de renovación: {r[5]}")
+                print(f"Fecha de primera autoevaluación: {r[6]}")
+                print(f"Fecha de segunda autoevaluación: {r[7]}")
                 print("\n----------------------------------------")
         else:
             print("\nTodavía no tienes registros calificados")

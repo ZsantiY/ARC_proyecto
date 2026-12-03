@@ -31,6 +31,9 @@ class Programas:
                 print(f"Código del registro calificado: {detalles[3]}")
                 print(f"Fecha de inicio: {detalles[4]}")
                 print(f"Fecha de fin: {detalles[5]}")
+                print(f"Fecha de renovación: {detalles[6]}")
+                print(f"Fecha de primera autoevaluación: {detalles[7]}")
+                print(f"Fecha de segunda autoevaluación: {detalles[8]}")
                 print("\n----------------------------------------")
             else:
                 print("\nPrograma no encontrado.")
