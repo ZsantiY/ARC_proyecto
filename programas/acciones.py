@@ -4,9 +4,9 @@ import datetime
 class Acciones:
 
     def agregar(self, usuario):
-        print("\n--- AGREGAR REGISTRO CALIFICADO ---")
+        print("\n--- AGREGAR UN REGISTRO CALIFICADO ---")
 
-        registro = modelo.RegistroCalificado(usuario[0], None, None, None, None)
+        registro = modelo.RegistroCalificado(usuario[0], None, None, usuario[11], None, None)
         programas = registro.listar_programas()
 
         if programas:
@@ -18,9 +18,9 @@ class Acciones:
             id_programa = input("\nSelecciona el programa: ")
 
             if any(str(p[0]) == id_programa for p in programas):
-                numero_registro = input("\nNúmero de registro calificado: ")
+                codigo_registro = input("\n Codigo de registro calificado: ")
 
-                if numero_registro == "":
+                if codigo_registro == "":
                     print("El número de registro no puede estar vacío")
                     return
 
@@ -31,8 +31,8 @@ class Acciones:
                     fecha_fin = fecha_inicio.replace(year=fecha_inicio.year + 7)
 
                     registro = modelo.RegistroCalificado(
-                        usuario[0], int(id_programa), numero_registro,
-                        fecha_inicio, fecha_fin
+                        usuario[0], int(id_programa), codigo_registro,
+                        usuario[11], fecha_inicio, fecha_fin
                     )
 
                     resultado = registro.guardar()
@@ -50,9 +50,9 @@ class Acciones:
             print("\nNo tienes programas de formación registrados")
 
     def ver(self, usuario):
-        print("\n--- CONSULTAR REGISTROS CALIFICADOS ---")
+        print("\n--- CONSULTAR UN REGISTRO CALIFICADO ---")
 
-        registro = modelo.RegistroCalificado(usuario[0], None, None, None, None)
+        registro = modelo.RegistroCalificado(usuario[0], None, None, usuario[11], None, None)
         registros = registro.consultar()
 
         if registros:
@@ -61,5 +61,6 @@ class Acciones:
                 print(f"Número de registro: {r[2]}")
                 print(f"Fecha de inicio: {r[3]}")
                 print(f"Fecha de finalización: {r[4]}")
+                print("\n----------------------------------------")
         else:
             print("\nTodavía no tienes registros calificados")

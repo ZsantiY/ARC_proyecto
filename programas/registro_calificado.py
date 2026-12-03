@@ -8,17 +8,27 @@ cursor = connect[1]
 
 
 class RegistroCalificado:
-    def __init__(self, usuario_id, programa_id, numero_registro, fecha_inicio, fecha_fin):
-        self.usuario_id = usuario_id
-        self.programa_id = programa_id
-        self.numero_registro = numero_registro
+    def __init__(self, id_usuario, id_programa, codigo_registro, id_centro, fecha_inicio, fecha_fin):
+        self.id_usuario = id_usuario
+        self.id_programa = id_programa
+        self.id_centro = id_centro
+        self.codigo_registro = codigo_registro
         self.fecha_inicio = fecha_inicio
         self.fecha_fin = fecha_fin
 
     def guardar(self):
-        sql = """INSERT INTO registros_calificados VALUES (%s, %s, %s, %s, %s)"""
+        sql = """INSERT INTO registros_calificados
+        (id_programa, id_centro, id_usuario, codigo_registro, fecha_inicio, fecha_fin)
+        VALUES (%s, %s, %s, %s, %s, %s)"""
 
-        datos = ( self.usuario_id, self.programa_id, self.numero_registro, self.fecha_inicio, self.fecha_fin)
+        datos = (
+            self.id_programa,
+            self.id_centro,
+            self.id_usuario,
+            self.codigo_registro,
+            self.fecha_inicio,
+            self.fecha_fin
+        )
 
         try:
             cursor.execute(sql, datos)
@@ -37,18 +47,18 @@ class RegistroCalificado:
 
     def consultar(self):
         sql = """SELECT r.id_registro_calificado, p.nombre_programa,
-        r.numero_registro, r.fecha_inicio, r.fecha_fin
+        r.codigo_registro, r.fecha_inicio, r.fecha_fin
         FROM registros_calificados r
-        INNER JOIN programas p ON r.programa_id = p.id_programa
+        INNER JOIN programas p ON r.id_programa = p.id_programa
         WHERE r.id_usuario = %s"""
 
-        cursor.execute(sql, (self.usuario_id,))
+        cursor.execute(sql, (self.id_usuario,))
         return cursor.fetchall()
 
     def eliminar(self, id_registro):
         sql = """DELETE FROM registros_calificados
         WHERE id_registro_calificado = %s AND id_usuario = %s"""
 
-        cursor.execute(sql, (id_registro, self.usuario_id))
+        cursor.execute(sql, (id_registro, self.id_usuario))
         database.commit()
         return cursor.rowcount

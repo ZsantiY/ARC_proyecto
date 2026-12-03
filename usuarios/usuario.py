@@ -26,7 +26,7 @@ class Usuario:
         # Cifrar contraseña
         cifrado = hashlib.sha256(self.password.encode('utf8')).hexdigest()
 
-        sql = "INSERT INTO usuarios VALUES(null, %s, %s, null, %s, %s, %s, %s, %s, %s, 1, %s)"
+        sql = "INSERT INTO usuarios VALUES(null, %s, %s, null, %s, %s, %s, %s, %s, 1, %s, %s)"
 
         usuario = (
             self.nombre, self.apellido, self.numero_identificacion,self.email, cifrado, fecha, self.rol, self.id_regional, self.id_centro)

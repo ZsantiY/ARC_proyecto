@@ -92,15 +92,16 @@ class Acciones:
             print("""
             Acciones de Aseguramiento:, elige una opcion
             1 - Agregar un registro calificado 
-            2 - Ver programas de formacion
-            3 - Crear autoevaluacion 
-            4 - Subir evidencias
-            4 - Consultar un registro calificado
-            5 - Eliminar programa
-            6 - Salir
+            2 - Consultar un registro calificado
+            3 - Ver programas de formacion 
+            4 - Crear autoevaluacion 
+            5 - Subir evidencias
+            6 - Eliminar programa
+            7 - Salir
             """)
             
             hazEl = programas.acciones.Acciones()
+            hazEl
 
             accion = input("Que deseas realizar: ")
             if accion == "1":
@@ -108,10 +109,12 @@ class Acciones:
                 hazEl.agregar(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "2":
-                print("Mostrando evaluaciones...")
+                print("Visualizando registros calificados...")
+                hazEl.ver(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "3":
                 print("Creando autoevaluacion...")
+                hazEl.crear_autoevaluacion(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "4":
                 print("Subiendo evidencias...")
@@ -119,7 +122,7 @@ class Acciones:
             elif accion == "5":
                 print("Eliminando programa...")
                 self.proximasAcciones(usuario)
-            elif accion == "6":
+            elif accion == "7":
                 print(f"Ok {usuario[1]}, hasta pronto...")
                 exit()
             else:
@@ -129,7 +132,7 @@ class Acciones:
         elif usuario[8] == 3:
             print("""
             Acciones de Evaluador:
-            - Consultar programas
+            - Visualizar evidencias calificadas
             - Realizar evaluaciones
             - Salir
             """)
