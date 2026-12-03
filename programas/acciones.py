@@ -49,7 +49,7 @@ class Acciones:
         else:
             print("\nNo tienes programas de formación registrados")
 
-    def ver(self, usuario):
+    def consultar(self, usuario):
         print("\n--- CONSULTAR UN REGISTRO CALIFICADO ---")
 
         registro = modelo.RegistroCalificado(usuario[0], None, None, usuario[11], None, None)
@@ -64,3 +64,16 @@ class Acciones:
                 print("\n----------------------------------------")
         else:
             print("\nTodavía no tienes registros calificados")
+    
+    def ver_programas(self, usuario):
+        print("\n--- PROGRAMAS DE FORMACIÓN ---")
+
+        registro = modelo.Programas()
+        programas = registro.listar()
+
+        if programas:
+            for p in programas:
+                print(f"\nCódigo: {p[1]}")
+                print(f"Nombre del programa: {p[2]}")
+        else:
+            print("\nNo hay programas registrados")
