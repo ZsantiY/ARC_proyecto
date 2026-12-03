@@ -2,8 +2,7 @@ import usuarios.usuario as modelo
 import programas.acciones
 import programas.programas
 import evidencias.acciones
-
-
+import autoevaluacion.acciones
 class Acciones:
 
     def registro(self):
@@ -76,7 +75,7 @@ class Acciones:
             print("\nNo existen regionales registradas.")
 
     def login(self):
-        print("\nVale!! Identificate en el sistema")
+        print("\nVale!! Identificate en el sistema para seguir")
         try:
             email = input("Digita tu email: ")
             password = input("Digita tu contraseña: ")
@@ -133,7 +132,6 @@ class Acciones:
             
             hazEl = programas.acciones.Acciones()
             hasel = programas.programas.Programas()
-            haEl = evidencias.acciones.Acciones()
 
             accion = input("Que deseas realizar: ")
             if accion == "1":
@@ -145,14 +143,15 @@ class Acciones:
                 hazEl.consultar(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "3":
-                print("Viendo usuarios...")
+                print("Creando autoevaluación...")
+                autoevaluacion.acciones.Acciones().crear(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "4":
                 print("Ver programas...")
                 hasel.ver_programas(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "5":
-                print("Proceso de creacion autoevaluacon en proceso...")
+                print("Saliendo...")
                 self.proximasAcciones(usuario)
 
         elif usuario[8] == 3:
