@@ -114,7 +114,7 @@ class Acciones:
                 print("Visualizando registros calificados...")
                 hazEl.consultar(usuario)
                 self.proximasAcciones(usuario)
-            elif accion == "4":
+            elif accion == "3":
                 print("Ver programas...")
                 self.proximasAcciones(usuario)
             elif accion == "4":
