@@ -1,5 +1,6 @@
 import usuarios.usuario as modelo
 import programas.acciones
+import programas.programas
 
 class Acciones:
 
@@ -93,15 +94,16 @@ class Acciones:
             Acciones de Aseguramiento:, elige una opcion
             1 - Agregar un registro calificado 
             2 - Consultar un registro calificado
-            3 - Ver programas de formacion 
-            4 - Crear autoevaluacion 
-            5 - Subir evidencias
-            6 - Eliminar programa
-            7 - Salir
+            3 - Asignar evaluador a RC
+            4 - Ver programas de formacion 
+            5 - Crear autoevaluacion 
+            6 - Subir evidencias
+            7 - Eliminar programa
+            8 - Salir
             """)
             
             hazEl = programas.acciones.Acciones()
-            hazEl
+            hasel = programas.programas.Programas()
 
             accion = input("Que deseas realizar: ")
             if accion == "1":
@@ -110,19 +112,22 @@ class Acciones:
                 self.proximasAcciones(usuario)
             elif accion == "2":
                 print("Visualizando registros calificados...")
-                hazEl.ver(usuario)
-                self.proximasAcciones(usuario)
-            elif accion == "3":
-                print("Creando autoevaluacion...")
-                hazEl.crear_autoevaluacion(usuario)
+                hazEl.consultar(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "4":
+                print("Ver programas...")
+                self.proximasAcciones(usuario)
+            elif accion == "4":
+                print("Ver programas...")
+                hasel.ver_programas(usuario)
+                self.proximasAcciones(usuario)
+            elif accion == "6":
                 print("Subiendo evidencias...")
                 self.proximasAcciones(usuario)
-            elif accion == "5":
+            elif accion == "7":
                 print("Eliminando programa...")
                 self.proximasAcciones(usuario)
-            elif accion == "7":
+            elif accion == "8":
                 print(f"Ok {usuario[1]}, hasta pronto...")
                 exit()
             else:
