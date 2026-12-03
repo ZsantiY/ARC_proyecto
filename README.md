@@ -11,12 +11,21 @@ Es importante aclarar que el desarrollo aún se encuentra en proceso y que queda
 Author: LSRY37197129@soy.sena.edu.co 
 
 Modificaciones inicializadas y realizadas el dia 02/12/2026 11:20 AM JORNADA MAÑANA
+
 Modificaciones finalizadas el dia 03/12/2026 12:17 AM JORNADA NOCTURNA
 
+Las mejoras fueron realizadas tanto en funciones, como en la base de datos para que quedara al tanto de los requerimientos
+
 *Modificaciones pendientes en el menu del rol Aseguramiento de calidad*: 
+
 3 - Asignar evaluador a RC
+
 5 - Crear autoevaluacion
+
 Tambien crear el menu para los roles evaluadores
+
+*MENU PENDIENTE*
+
 ## INFORMACION PENDIENTE SOBRE EL CICLO DEL PROGRAMA POR MEJORAR
 
 Informacion del ciclo correspondiente
