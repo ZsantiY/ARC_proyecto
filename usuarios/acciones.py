@@ -126,7 +126,6 @@ class Acciones:
                 self.proximasAcciones(usuario)
             elif accion == "5":
                 print("Proceso de creacion autoevaluacon en proceso...")
-                hasel.ver_programas(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "6":
                 print("Subiendo evidencias...")
