@@ -2,6 +2,7 @@ import usuarios.usuario as modelo
 import programas.acciones
 import programas.programas
 import autoevaluacion.acciones
+import evaluacion.acciones
 class Acciones:
 
     def registro(self):
@@ -158,13 +159,14 @@ class Acciones:
         elif usuario[8] == 3:
             print("""
             Acciones de Evaluador:
-            - Ver autoevaluaciones pendientes
-            - Salir
+            1 - Ver autoevaluaciones pendientes
+            2 - Salir
             """)
 
             accion = input("Que deseas realizar: ")
             if accion == "1":
                 print("Consultando autoevaluaciones...")
+                evaluacion.acciones.Acciones().autoevaluaciones(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "2":
                 print("\n---------Saliendo---------")
