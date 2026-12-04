@@ -16,9 +16,7 @@ Modificaciones finalizadas el dia 03/12/2026 12:17 AM JORNADA NOCTURNA
 
 Las mejoras fueron realizadas tanto en funciones, como en la base de datos para que quedara al tanto de los requerimientos
 
-PENDIENTTE EN crear el menu para el roles evaluador
-
-*MENU PENDIENTE*
+PENDIENTE EN crear el menu para el roles evaluador
 
 Se hicieron ajustes el dia 03/12/2026 1 PM JORNADA TARDE 
 
