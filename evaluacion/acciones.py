@@ -5,7 +5,7 @@ class Acciones:
     def autoevaluacion(self, usuario):
         evaluacion = modelo.Evaluacion()
 
-        evidencias = evaluacion.listar_autoevaluaciones(usuario(0))
+        evidencias = evaluacion.listar_evidencias_pendientes(usuario(0))
         if evidencias:
                 print("\n--------------------------------")
                 print("       EVALUACIONES PENDIENTES")
@@ -53,8 +53,8 @@ class Acciones:
 
               while True:
                    try:
-                        califacion = float(input("\nDigita la califacuib de la evidencia(0 - 5)"))
-                        if califacion >= 0 and califacion <= 5:
+                        calificacion = float(input("\nDigita la califacuib de la evidencia(0 - 5)"))
+                        if calificacion >= 0 and calificacion <= 5:
                              break
                         else:
                              print("La califiacion debe estar entre 0 a 5")
