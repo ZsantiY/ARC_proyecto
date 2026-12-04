@@ -22,20 +22,45 @@ class Autoevaluacion:
         return resultado
 
     def guardar(self, id_usuario, id_registro_calificado):
+        sql_rol = """
+            SELECT id_rol
+            FROM usuarios
+            WHERE id_usuario = %s
+        """
+
+        cursor.execute(sql_rol, (id_usuario,))
+        usuario = cursor.fetchone()
+
+        if usuario and usuario[0] in (1, 2, 8, 9):
+            sql_validar = """
+                SELECT id_autoevaluacion
+                FROM autoevaluaciones
+                WHERE id_usuario = %s
+                AND id_registro_calificado != %s
+            """
+
+            cursor.execute(sql_validar, (id_usuario, id_registro_calificado))
+            registro = cursor.fetchone()
+
+            if registro:
+                print("\nEste usuario ya pertenece a otro registro calificado.")
+                return None
         sql = """
             INSERT INTO autoevaluaciones
             (id_usuario, id_registro_calificado)
             VALUES (%s, %s)
         """
+
         try:
             cursor.execute(sql, (id_usuario, id_registro_calificado))
             database.commit()
             return cursor.lastrowid
+
         except Exception as e:
             database.rollback()
             print("Error al crear la autoevaluación:", e)
             return None
-
+        
     def listar_condiciones(self):
         sql = """
             SELECT id_condicion, nombre_condicion
