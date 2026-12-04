@@ -149,26 +149,25 @@ class Acciones:
                 hasel.ver_programas(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "5":
-                print("Saliendo...")
+                print("\n---------Saliendo---------")
+                exit()
+            else:
+                print("Opción no válida")
                 self.proximasAcciones(usuario)
 
         elif usuario[8] == 3:
             print("""
             Acciones de Evaluador:
-            - Visualizar evidencias calificadas
-            - Realizar evaluaciones
+            - Ver autoevaluaciones pendientes
             - Salir
             """)
 
             accion = input("Que deseas realizar: ")
-            if accion == "consultar":
-                print("Consultando programas...")
+            if accion == "1":
+                print("Consultando autoevaluaciones...")
                 self.proximasAcciones(usuario)
-            elif accion == "evaluar":
-                print("Realizando evaluación...")
-                self.proximasAcciones(usuario)
-            elif accion == "salir":
-                print(f"Ok {usuario[1]}, hasta pronto...")
+            elif accion == "2":
+                print("\n---------Saliendo---------")
                 exit()
             else:
                 print("Opción no válida")
