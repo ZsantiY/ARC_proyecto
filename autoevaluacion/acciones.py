@@ -35,7 +35,6 @@ class Acciones:
 
         while True:
             print("\n------- CONDICIONES -------")
-
             for i, condicion in enumerate(condiciones, 1):
                 print(f"{i}. {condicion[1]}")
             print("0. Terminar")
@@ -43,24 +42,14 @@ class Acciones:
             opcion = input("\nSelecciona una condición: ")
             if opcion == "0":
                 break
-
             if opcion.isdigit() and int(opcion) >= 1 and int(opcion) <= len(condiciones):
                 condicion = condiciones[int(opcion) - 1]
                 evidencias.Acciones().subir(id_autoevaluacion, condicion, usuario)
             else:
                 print("\nOpción incorrecta.")
 
-        pendientes = autoevaluacion.condiciones_pendientes(id_autoevaluacion)
-        if pendientes:
-            print("\nFaltan evidencias en estas condiciones:")
-
-            for condicion in pendientes:
-                print(f"- {condicion[1]}")
-            print("\nNo se pueden asignar evaluadores todavía.")
-            return
-        print("\nTodas las condiciones tienen evidencias.")
-
-        self.asignar_evaluadores(autoevaluacion, id_autoevaluacion, condiciones,usuario)
+        print("\nContinuando con la asignación de evaluadores...")
+        self.asignar_evaluadores(autoevaluacion, id_autoevaluacion, condiciones, usuario)
 
     def asignar_evaluadores(self, autoevaluacion, id_autoevaluacion, condiciones, usuario):
         evaluadores = autoevaluacion.listar_evaluadores(usuario[10])
