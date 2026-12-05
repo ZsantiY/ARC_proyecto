@@ -21,6 +21,7 @@ class EvidenciasDocumentales:
 
     def guardar(self, id_autoevaluacion, id_evidencia, id_condicion, id_usuario, archivo):
         carpeta = "evidencias_documentales"
+
         if not os.path.exists(carpeta):
             os.makedirs(carpeta)
 
@@ -32,12 +33,29 @@ class EvidenciasDocumentales:
 
             sql = """
                 INSERT INTO evidencias_documentales
-                (id_autoevaluacion, id_evidencias, id_condicion, id_usuario,
-                 nombre_evidencia_documental)
-                VALUES (%s, %s, %s, %s, %s)
+                (
+                    id_autoevaluacion,
+                    id_programa,
+                    id_evidencias,
+                    id_condicion,
+                    id_usuario,
+                    nombre_evidencia_documental
+                )
+                SELECT
+                    a.id_autoevaluacion,
+                    rc.id_programa,
+                    %s,
+                    %s,
+                    %s,
+                    %s
+                FROM autoevaluaciones a
+                INNER JOIN registros_calificados rc
+                    ON a.id_registro_calificado = rc.id_registro_calificado
+                WHERE a.id_autoevaluacion = %s
             """
 
-            datos = (id_autoevaluacion, id_evidencia, id_condicion, id_usuario, ruta)
+            datos = (id_evidencia, id_condicion, id_usuario, ruta, id_autoevaluacion)
+
             cursor.execute(sql, datos)
             database.commit()
             return True
