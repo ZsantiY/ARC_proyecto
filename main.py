@@ -25,3 +25,5 @@ elif accion == "2":
     hazel.login()
 elif accion == "3":
     hazel.cancelar()
+else:
+    print("Opción no válida")
