@@ -31,6 +31,17 @@ La funcio se traspaso al nuevo archivo llamado evidencias_documentales
 
 Duda solucionada
 aprendiz,intructor,egresado solo pueden pertenecer aun registro califficado ,los demas roles si pueden pertenecer a diferentes RC de diferentres PF claramente siendo de la misma regional
+
+MENUS CREADOS
+
+MENU ASEGURAMIENTO DE LA CALIDAD DE DIRECCION GENERAL (ACDG)
+
+MENU ASEGURAMIENTO DE LA CALIDA REGIONAL (ACR)
+
+MENU EVALUADOR
+
+Mejorar "En el menu de AC que la opcion de Asignar Evaluadores este cuando este subiendo las evidencias_documentales de las evidencias"
+
 ## INFORMACION PENDIENTE SOBRE EL CICLO DEL PROGRAMA POR MEJORAR
 
 # 1. Estructura organizacional
@@ -73,12 +84,3 @@ Se debe establecer cómo funciona el ciclo de autoevaluación de cada programa, 
 - Cómo se controla el estado de cada ciclo.
 - Cómo se realiza la asignación de usuarios responsables.
 - Cómo se establece el periodo de ejecución de cada ciclo.
-
-# 5. Aspectos pendientes por definir
-
-- Estructura y funcionamiento de los ciclos de autoevaluación.
-- Relación entre Dirección General, regionales, centros y usuarios.
-- Asignación de programas y registros calificados a los ciclos.
-- Gestión de responsables y asignadores de autoevaluaciones.
-- Estados y seguimiento de las autoevaluaciones.
-- Control de fechas de asignación, inicio y finalización.
