@@ -8,18 +8,19 @@ cursor = connect[1]
 
 
 class RegistroCalificado:
-    def __init__(self, id_usuario, id_programa, codigo_registro, id_centro, fecha_inicio, fecha_fin):
+    def __init__(self, id_usuario, id_programa, codigo_registro, id_centro, fecha_inicio, fecha_fin, fecha_renovacion, fecha_1erAutoEva, fecha_2doAutoEva):
         self.id_usuario = id_usuario
         self.id_programa = id_programa
         self.id_centro = id_centro
         self.codigo_registro = codigo_registro
         self.fecha_inicio = fecha_inicio
         self.fecha_fin = fecha_fin
+        self.fecha_renovacion = fecha_renovacion
+        self.fecha_1erAutoEva = fecha_1erAutoEva
+        self.fecha_2doAutoEva = fecha_2doAutoEva
 
     def guardar(self):
-        sql = """INSERT INTO registros_calificados
-        (id_programa, id_centro, id_usuario, codigo_registro, fecha_inicio, fecha_fin)
-        VALUES (%s, %s, %s, %s, %s, %s)"""
+        sql = """INSERT INTO registros_calificados VALUES (%s, %s, %s, %s, %s, %s,%s,%s,%s)"""
 
         datos = (
             self.id_programa,
@@ -27,7 +28,10 @@ class RegistroCalificado:
             self.id_usuario,
             self.codigo_registro,
             self.fecha_inicio,
-            self.fecha_fin
+            self.fecha_fin,
+            self.fecha_renovacion, 
+            self.fecha_1erAutoEva, 
+            self.fecha_2doAutoEva
         )
 
         try:
@@ -47,7 +51,8 @@ class RegistroCalificado:
 
     def consultar(self):
         sql = """SELECT r.id_registro_calificado, p.nombre_programa,
-        r.codigo_registro, r.fecha_inicio, r.fecha_fin
+        p.codigo, r.codigo_registro, r.fecha_inicio, r.fecha_fin,
+        r.fecha_renovacion, r.fecha_1erAutoEva, r.fecha_2doAutoEva
         FROM registros_calificados r
         INNER JOIN programas p ON r.id_programa = p.id_programa
         WHERE r.id_usuario = %s"""

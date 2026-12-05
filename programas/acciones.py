@@ -1,5 +1,15 @@
 import programas.registro_calificado as modelo
 import datetime
+import calendar
+
+def fecha_sumar_meses(fecha,meses):
+    mes = fecha.month + meses
+    año = fecha.year + (mes - 1) // 12
+    mes = (mes - 1) % 12 + 1
+
+    dia = min(fecha.day, calendar.monthrange(año, mes)[1])
+    return fecha.replace(year=año, month=mes, day=dia)
+
 
 class Acciones:
 
@@ -28,10 +38,10 @@ class Acciones:
 
                 try:
                     fecha_inicio = datetime.datetime.strptime(fecha_inicio, "%d/%m/%Y").date()
-                    fecha_fin = fecha_inicio.replace(year=fecha_inicio.year + 7)
-                    fecha_renovacion = fecha_inicio.replace(year=fecha_inicio.year - 1)
-                    fecha_1erAutoEva = fecha_inicio.replace(year=fecha_inicio.year + 2)
-                    fecha_2doAutoEva = fecha_inicio.replace(year=fecha_inicio.year + 5)
+                    fecha_fin = fecha_sumar_meses(fecha_inicio, 84)
+                    fecha_renovacion = fecha_inicio - datetime.timedelta(day=367)
+                    fecha_1erAutoEva = fecha_sumar_meses(fecha_inicio, 30)
+                    fecha_2doAutoEva = fecha_sumar_meses(fecha_inicio, 60)
 
                     registro = modelo.RegistroCalificado(
                         usuario[0], int(id_programa), codigo_registro,
@@ -52,24 +62,46 @@ class Acciones:
         else:
             print("\nNo tienes programas de formación registrados")
 
+    
     def consultar(self, usuario):
         print("\n--- CONSULTAR UN REGISTRO CALIFICADO ---")
-
         registro = modelo.RegistroCalificado(usuario[0], None, None, usuario[11], None, None, None, None, None)
-        registros = registro.consultar()
 
+        registros = registro.consultar()
         if registros:
+            print("\nREGISTROS CALIFICADOS DISPONIBLES:")
+
+            contador = 1
             for r in registros:
-                print(f"\n{r[0]}. {r[1]}")
-                print(f"Número de registro: {r[2]}")
-                print(f"Fecha de inicio: {r[3]}")
-                print(f"Fecha de finalización: {r[4]}")
-                print(f"Fecha de renovación: {r[5]}")
-                print(f"Fecha de primera autoevaluación: {r[6]}")
-                print(f"Fecha de segunda autoevaluación: {r[7]}")
-                print("\n----------------------------------------")
+                print(f"\n{contador}. {r[1]}")
+                print(f"   Codigo del programa: {r[2]}")
+                contador += 1
+            opcion = input("\nSelecciona el registro que deseas consultar: ")
+
+            try:
+                opcion = int(opcion)
+
+                if opcion >= 1 and opcion <= len(registros):
+                    r = registros[opcion - 1]
+
+                    print("\n--- INFORMACION DEL REGISTRO CALIFICADO ---")
+                    print(f"\nPROGRAMA: {r[1]}")
+                    print(f"CODIGO DEL PROGRAMA: {r[2]}")
+                    print(f"CODIGO DEL RC: {r[3]}")
+
+                    print(f"\nFecha de inicio: {r[4]}")
+                    print(f"Fecha de finalizacion: {r[5]}")
+                    print(f"Fecha de renovacion: {r[6]}")
+                    print(f"Fecha de primera autoevaluacion: {r[7]}")
+                    print(f"Fecha de segunda autoevaluacion: {r[8]}")
+                    print("\n----------------------------------------")
+                else:
+                    print("\nOpcion no valida")
+            except ValueError:
+                print("\nDebes digitar un numero")
         else:
-            print("\nTodavía no tienes registros calificados")
+            print("\nTodavia no tienes registros calificados")
+
     
     def ver_programas(self, usuario):
         print("\n--- PROGRAMAS DE FORMACIÓN ---")

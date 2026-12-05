@@ -82,7 +82,7 @@ class Acciones:
             usuario = modelo.Usuario('', '', email, password, None, None, None, None)
             login = usuario.identificar()
             if login:
-                print(f"Bienvenid@ {login[1]}, has ingresado correctamente en el sistema el {login[7]}")
+                print(f"\nBienvenid@ {login[1]}, has ingresado correctamente en el sistema el {login[7]}")
                 self.proximasAcciones(login)
             else:
                 print("\nLogin incorrecto! Intentalo mas tarde :)")
@@ -125,8 +125,9 @@ class Acciones:
             1 - Agregar un registro calificado 
             2 - Consultar un registro calificado
             3 - Crear autoevaluacion
-            4 - Renovacion de registro calificado
-            5 - Salir
+            4 - Asignar evaluadores
+            5 - Renovacion de registro calificado
+            6 - Salir
             """)
             
             hazEl = programas.acciones.Acciones()
@@ -146,17 +147,21 @@ class Acciones:
                 autoevaluacion.acciones.Acciones().crear(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "4":
+                print("Asignando evaluadores...")
+                autoevaluacion.acciones.Acciones().asignar_evaluadores_existente(usuario)
+                self.proximasAcciones(usuario)
+            elif accion == "5":
                 print("Ver programas...")
                 hasel.ver_programas(usuario)
                 self.proximasAcciones(usuario)
-            elif accion == "5":
+            elif accion == "6":
                 print("\n---------Saliendo---------")
                 exit()
             else:
                 print("Opción no válida")
                 self.proximasAcciones(usuario)
 
-        elif usuario[8] == 3:
+        elif usuario[8] == 1 or usuario[8] == 2 or usuario[8] == 3 or usuario[8] == 4 or usuario[8] == 5 or usuario[8] == 6 or usuario[8] == 8 or usuario[8] == 9:
             print("""
             Acciones de Evaluador:
             1 - Ver autoevaluaciones pendientes
@@ -166,7 +171,7 @@ class Acciones:
             accion = input("Que deseas realizar: ")
             if accion == "1":
                 print("Consultando autoevaluaciones...")
-                evaluacion.acciones.Acciones().autoevaluaciones(usuario)
+                evaluacion.acciones.Acciones().autoevaluacion(usuario)
                 self.proximasAcciones(usuario)
             elif accion == "2":
                 print("\n---------Saliendo---------")
